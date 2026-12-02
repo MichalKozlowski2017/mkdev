@@ -3,7 +3,7 @@ import { Bar, card, fmt, minutes, num, pct, Section, Table, Tile, type Num } fro
 
 /**
  * Statistics page of Na Literę (a Polish word game). The data comes from its own service
- * (letters-stats.vercel.app/api/summary) without any identifiers, so it counts launches and rounds, not players.
+ * (letters-stats.vercel.app/api/summary) without any identifiers: players are counted from a once-a-day mark of each phone.
  * Words are only the ones the game accepted; nothing a player typed is ever sent.
  */
 
@@ -36,10 +36,17 @@ export interface LettersSummary {
   ads: Record<string, number>;
   shares: Record<string, number>;
   settings: { setting: string; turned_on: Num; turned_off: Num }[];
-  daily: { day: string; new: Num; launches: Num; rounds: Num }[];
-  visits: { day: number; visits: Num; avg_min: Num; avg_rounds: Num }[];
+  daily: { day: string; new: Num; launches: Num; rounds: Num; active?: Num }[];
+  /** By days since install as a range ("0", "2-3", "180+"). */
+  visits: { days: string | null; visits: Num; avg_min: Num; avg_rounds: Num }[];
   builds: { build: string | null; launches: Num; rounds: Num; errors: Num }[];
   platforms: { platform: string | null; device: string | null; launches: Num }[];
+  /** Active players (each phone reports itself once a day, week and month); missing before the service had them. */
+  active?: { today: Num; week: Num; month: Num };
+  weeks?: { week: string; active: Num; new: Num }[];
+  months?: { month: string; active: Num; new: Num }[];
+  /** Players active k days after their install, of those installed at least k days ago. */
+  retention?: { k: number; cohort: Num; returned: Num }[];
 }
 
 const MODES: Record<string, string> = {
@@ -124,18 +131,20 @@ function last30(s: LettersSummary): LettersSummary["daily"] {
     const d = new Date(end);
     d.setUTCDate(end.getUTCDate() - 29 + i);
     const day = d.toISOString().slice(0, 10);
-    return byDay.get(day) ?? { day, new: 0, launches: 0, rounds: 0 };
+    return byDay.get(day) ?? { day, new: 0, launches: 0, rounds: 0, active: 0 };
   });
 }
 
-function DailyChart({ days }: { days: LettersSummary["daily"] }) {
-  const max = Math.max(1, ...days.map((d) => num(d.launches)));
+/** Daily columns: active players (or launches, for days before the game reported active players). */
+function DailyChart({ days, players }: { days: LettersSummary["daily"]; players: boolean }) {
+  const total = (d: LettersSummary["daily"][number]) => (players ? Math.max(num(d.active), num(d.new)) : num(d.launches));
+  const max = Math.max(1, ...days.map(total));
   return (
     <div className="space-y-2">
       <div className="flex h-40 items-end gap-[3px]">
         {days.map((d) => (
-          <div key={d.day} className="flex h-full flex-1 flex-col justify-end" title={`${d.day}: ${fmt(d.launches)} launches, ${fmt(d.new)} new installs, ${fmt(d.rounds)} rounds`}>
-            <div className="rounded-t bg-violet-500/30" style={{ height: `${(100 * (num(d.launches) - num(d.new))) / max}%` }} />
+          <div key={d.day} className="flex h-full flex-1 flex-col justify-end" title={`${d.day}: ${players ? `${fmt(d.active)} active players, ` : ""}${fmt(d.launches)} launches, ${fmt(d.new)} new installs, ${fmt(d.rounds)} rounds`}>
+            <div className="rounded-t bg-violet-500/30" style={{ height: `${(100 * (total(d) - num(d.new))) / max}%` }} />
             <div className="bg-violet-500/90" style={{ height: `${(100 * num(d.new)) / max}%` }} />
           </div>
         ))}
@@ -152,7 +161,19 @@ function DailyChart({ days }: { days: LettersSummary["daily"] }) {
   );
 }
 
+/** "0" → "Install day", "1" → "Day 1", "2-3" → "Days 2–3", "180+" → "Day 180 on". */
+function visitDays(days: string | null): string {
+  if (!days) return "?";
+  if (days === "0") return "Install day";
+  if (days.endsWith("+")) return `Day ${days.slice(0, -1)} on`;
+  return days.includes("-") ? `Days ${days.replace("-", "–")}` : `Day ${days}`;
+}
+
+const cohort = (s: LettersSummary, k: number) => s.retention?.find((r) => r.k === k)?.cohort;
+const returns = (s: LettersSummary, k: number) => (num(cohort(s, k)) > 0 ? pct(s.retention?.find((r) => r.k === k)?.returned, cohort(s, k)) : "–");
+
 export function LettersStats({ app, s }: { app: { slug: string; title: string }; s: LettersSummary | null }) {
+  const players = (s?.daily ?? []).some((d) => num(d.active) > 0);
   const rounds = num(s?.totals.rounds);
   const modes = [...(s?.modes ?? [])].sort((a, b) => MODE_ORDER.indexOf(a.mode) - MODE_ORDER.indexOf(b.mode));
   const graded = (s?.grades ?? []).reduce((a, g) => a + num(g.days), 0);
@@ -200,7 +221,8 @@ export function LettersStats({ app, s }: { app: { slug: string; title: string };
         </h1>
         <p className="max-w-3xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
           Live, anonymous numbers: which modes people play, how the letter of the day is graded, how far they get in the School and which words
-          they know. No identifiers are collected, so we count launches and rounds, not players. Last {s?.windowDays ?? 90} days, refreshed every
+          they know. No identifiers are collected: each phone reports itself as active once a day, so we can count players without knowing who
+          they are. Last {s?.windowDays ?? 90} days, refreshed every
           15 minutes.
         </p>
         {s ? <p className="text-xs text-zinc-500 dark:text-zinc-500">Updated {new Date(s.generatedAt).toUTCString()}</p> : null}
@@ -213,7 +235,15 @@ export function LettersStats({ app, s }: { app: { slug: string; title: string };
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            <Tile label="New installs" value={fmt(s.totals.installs)} sub="first launches" />
+            <Tile label="Active today" value={fmt(s.active?.today)} sub="players" />
+            <Tile label="This week" value={fmt(s.active?.week)} sub="active players" />
+            <Tile label="This month" value={fmt(s.active?.month)} sub="active players" />
+            <Tile label="New installs" value={fmt(s.totals.installs)} sub={`last ${s.windowDays} days`} />
+            <Tile label="Back on day 1" value={returns(s, 1)} sub={`of ${fmt(cohort(s, 1))} installs`} />
+            <Tile label="Back on day 7" value={returns(s, 7)} sub={`of ${fmt(cohort(s, 7))} installs`} />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             <Tile label="Launches" value={fmt(s.totals.launches)} />
             <Tile label="Rounds" value={fmt(s.totals.rounds)} sub={`${fmt(s.totals.hours, 1)} h in the app`} />
             <Tile label="Visit" value={`${fmt(s.totals.visit_min, 1)} min`} sub="on average" />
@@ -221,8 +251,12 @@ export function LettersStats({ app, s }: { app: { slug: string; title: string };
             <Tile label="Shares" value={fmt(s.totals.shares)} sub="results and certificates" />
           </div>
 
-          <Section id="days" title="Launches per day" note="Last 30 days. New installs on top of returning players.">
-            <DailyChart days={last30(s)} />
+          <Section
+            id="days"
+            title={players ? "Players per day" : "Launches per day"}
+            note={players ? "Last 30 days. Active players, new installs on top of returning ones." : "Last 30 days. New installs on top of returning launches."}
+          >
+            <DailyChart days={last30(s)} players={players} />
           </Section>
 
           <Section
@@ -362,10 +396,25 @@ export function LettersStats({ app, s }: { app: { slug: string; title: string };
             </Section>
           </div>
 
-          <Section id="visits" title="Coming back" note="Visits (the app on screen until it goes to the background) by days since the first launch.">
+          <Section
+            id="returns"
+            title="Coming back"
+            note="Of the players who installed the game at least N days ago, how many opened it exactly on day N (counted without an id: the phone reports the days since its install)."
+          >
+            <Table
+              head={["Day", "Installs", "Came back", "Share"]}
+              rows={(s.retention ?? []).map((r) => [`Day ${r.k}`, fmt(r.cohort), fmt(r.returned), pct(r.returned, r.cohort)])}
+            />
+            <div className="grid gap-8 pt-2 lg:grid-cols-2">
+              <Table narrow head={["Week from", "Active", "New"]} rows={(s.weeks ?? []).map((w) => [w.week, fmt(w.active), fmt(w.new)])} />
+              <Table narrow head={["Month", "Active", "New"]} rows={(s.months ?? []).map((m) => [m.month, fmt(m.active), fmt(m.new)])} />
+            </div>
+          </Section>
+
+          <Section id="visits" title="Visits" note="Visits (the app on screen until it goes to the background) by days since the first launch, in ranges.">
             <Table
               head={["Day", "Visits", "Average minutes", "Average rounds"]}
-              rows={s.visits.map((v) => [v.day === 0 ? "First day" : v.day >= 30 ? "30+" : `Day ${v.day}`, fmt(v.visits), fmt(v.avg_min, 1), fmt(v.avg_rounds, 1)])}
+              rows={s.visits.map((v) => [visitDays(v.days), fmt(v.visits), fmt(v.avg_min, 1), fmt(v.avg_rounds, 1)])}
             />
           </Section>
 
