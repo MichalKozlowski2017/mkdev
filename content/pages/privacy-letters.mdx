@@ -27,7 +27,7 @@ Na Literę is a word game: a letter is drawn and you type as many words starting
 Na Literę stores the following data only on your device to make the game work:
 
 - game progress (letters of the day and their grades, streaks, School class and duels, weekly record, words you have stamped),
-- settings (sound, vibration, key vibration, word reports),
+- settings (sound, vibration, key vibration, word reports, statistics),
 - whether you bought "Remove ads".
 
 This data is removed when you uninstall the game.
@@ -40,7 +40,19 @@ If you are signed in to Apple Game Center (iOS) or Google Play Games (Android), 
 
 To complete its dictionaries, Na Literę can send words it did not recognise to our own server. Each report contains only the word, its category (for example "city") and the round letter, plus the app version and platform. It contains no install, device, session or advertising identifier, and it cannot be linked to you. IP addresses are used only to deliver requests and are not stored with the reports. You can switch reports off anytime in **Settings → Zgłaszaj nieznane słowa** (report unknown words).
 
-### 3.4 Purchases
+### 3.4 Anonymous gameplay statistics (optional)
+
+To see how the game is played and where it needs fixing, Na Literę sends anonymous usage events to our own server. They cover:
+
+- finished rounds: the mode, the letter, the categories, the words the game accepted with their rarity, the score, the grade or duel result, typing counters (keys, corrections, unknown words) and the time,
+- steps in the game: the first launch, rule cards, menu choices, the grade book, the "Remove ads" offer and whether a purchase succeeded,
+- ads shown, sharing a result, opening a leaderboard, changing a setting, the length of a visit and JavaScript errors,
+- coarse context: days since the first launch, the number of rounds played and the streak as ranges (for example "10–29"), the School class, whether ads were removed,
+- the app version, platform and system version, the language and whether the device is a phone or a tablet.
+
+The events contain no install, device, session or advertising identifier, no account or nickname, and nothing you typed that the game did not accept. Events cannot be joined into the history of one player. IP addresses are used only to deliver requests and are not stored with the events. You can switch statistics off anytime in **Settings → Anonimowe statystyki** (anonymous statistics); events still waiting on the device are then deleted.
+
+### 3.5 Purchases
 
 The "Remove ads" purchase is handled by the App Store or Google Play. We do not receive your payment details; the game only checks with the store whether the purchase is owned.
 
@@ -56,19 +68,21 @@ We process data to:
 
 - provide the game and its features (local progress, leaderboards, the purchase),
 - improve the dictionaries (anonymous word reports),
+- understand how the game is played and fix problems (anonymous statistics),
 - fund the game with ads (where you agreed, personalised).
 
-Depending on your jurisdiction, legal bases may include performance of a service (game features), legitimate interest (anonymous word reports, which you can switch off) and consent (personalised ads, tracking on iOS).
+Depending on your jurisdiction, legal bases may include performance of a service (game features), legitimate interest (anonymous word reports and statistics, which you can switch off) and consent (personalised ads, tracking on iOS).
 
 ## 6. Data Retention
 
 - Local game data remains on your device until you uninstall the game.
 - Word reports are kept until they are reviewed and for up to 24 months, then deleted. Accepted words become part of the game's dictionary and no longer relate to any report.
+- Anonymous statistics are kept for up to 24 months, then deleted. Totals computed from them (for example how many rounds were played) may be kept longer.
 - Ad data retention is governed by Google; leaderboard data by Apple and Google.
 
 ## 7. Data Sharing and Sales
 
-We do not sell data. Word reports are stored with our hosting providers (Vercel and its database partner Neon, EU region) and are not shared with anyone else. Ads are served by Google AdMob as described above.
+We do not sell data. Word reports and statistics are stored with our hosting providers (Vercel and its database partner Neon, EU region) and are not shared with anyone else. Ads are served by Google AdMob as described above.
 
 ## 8. Children
 
@@ -76,7 +90,7 @@ Na Literę is designed for adults and older teenagers and is not directed at chi
 
 ## 9. Your Rights
 
-Depending on your jurisdiction you may have the right to access, correct or delete your data and to withdraw consent. Because the game keeps no account and reports are anonymous, most data exists only on your device: uninstalling the game removes it. For questions, write to the contact above.
+Depending on your jurisdiction you may have the right to access, correct or delete your data and to withdraw consent. Because the game keeps no account and reports and statistics are anonymous, most data exists only on your device: uninstalling the game removes it. For questions, write to the contact above.
 
 ## 10. Changes
 
@@ -93,22 +107,24 @@ Ostatnia aktualizacja: grudzień 2026
 
 **Czym jest Na Literę.** Gra słowna na telefon (Android i iOS): losujesz literę i w minutę wpisujesz jak najwięcej słów na tę literę. Gra nie wymaga konta. Pokazuje reklamy poza rundami i oferuje jednorazowy zakup, który je wyłącza.
 
-**Dane tylko na telefonie.** Postęp w grze (litery dnia i oceny, seria dni, klasa i pojedynki w Szkole, rekord tygodnia, słowa ze stemplami), ustawienia (dźwięk, wibracje, wibracja klawiszy, zgłaszanie słów) i informacja o zakupie „Usuń reklamy” są zapisane wyłącznie na urządzeniu. Znikają po odinstalowaniu gry.
+**Dane tylko na telefonie.** Postęp w grze (litery dnia i oceny, seria dni, klasa i pojedynki w Szkole, rekord tygodnia, słowa ze stemplami), ustawienia (dźwięk, wibracje, wibracja klawiszy, zgłaszanie słów, statystyki) i informacja o zakupie „Usuń reklamy” są zapisane wyłącznie na urządzeniu. Znikają po odinstalowaniu gry.
 
 **Tablice wyników.** Jeśli jesteś zalogowany w Game Center (iOS) albo Google Play Games (Android), gra wysyła tam Twój rekord tygodnia, żeby pokazać go na tablicy razem z Twoim pseudonimem z tej usługi. Te dane przetwarzają Apple albo Google według własnych zasad; my ich nie dostajemy.
 
 **Nieznane słowa (można wyłączyć).** Żeby uzupełniać słowniki, gra może wysyłać na nasz serwer słowa, których nie rozpoznała. Zgłoszenie zawiera tylko słowo, kategorię (np. „miasto”), literę rundy, wersję aplikacji i system. Nie zawiera identyfikatora instalacji, urządzenia, sesji ani reklamowego i nie da się go powiązać z Tobą. Adres IP służy tylko do dostarczenia zapytania i nie jest zapisywany przy zgłoszeniu. Zgłaszanie wyłączysz w **Ustawienia → Zgłaszaj nieznane słowa**. Zgłoszenia przechowujemy u dostawców hostingu (Vercel i Neon, region UE) do czasu przeglądu, najwyżej 24 miesiące.
 
+**Anonimowe statystyki (można wyłączyć).** Żeby wiedzieć, jak się gra i co poprawić, gra wysyła na nasz serwer anonimowe zdarzenia: ukończone rundy (tryb, litera, kategorie, słowa przyjęte przez grę z ich rzadkością, wynik, ocena albo wynik pojedynku, liczniki pisania i czas), kroki w grze (pierwsze uruchomienie, karty z zasadami, wybory w menu, dziennik ocen, oferta „Usuń reklamy” i to, czy zakup się udał), wyświetlone reklamy, udostępnienia, otwarcie tablicy wyników, zmianę ustawienia, długość wizyty i błędy aplikacji. Do tego ogólny kontekst (dni od pierwszego uruchomienia, liczba rozegranych rund i seria w przedziałach, np. „10–29”, klasa w Szkole, czy reklamy są wyłączone) oraz wersja aplikacji, system i jego wersja, język i to, czy to telefon, czy tablet. Zdarzenia nie zawierają identyfikatora instalacji, urządzenia, sesji ani reklamowego, konta ani pseudonimu, ani niczego, co wpisałeś, a czego gra nie przyjęła. Nie da się z nich złożyć historii jednego gracza. Adres IP służy tylko do dostarczenia zapytania i nie jest zapisywany. Statystyki wyłączysz w **Ustawienia → Anonimowe statystyki**; zdarzenia czekające na telefonie są wtedy usuwane. Przechowujemy je najwyżej 24 miesiące.
+
 **Zakupy.** Zakup „Usuń reklamy” obsługuje App Store albo Google Play. Nie dostajemy danych płatności; gra sprawdza w sklepie tylko, czy zakup należy do Ciebie.
 
 **Reklamy.** Gra pokazuje reklamy Google AdMob wyłącznie poza rundami. Tam, gdzie to wymagane, przed pierwszą reklamą prosi o zgodę (w EOG, Wielkiej Brytanii i Szwajcarii formularzem Google, na iOS także systemowym pytaniem o śledzenie). W zależności od Twoich wyborów Google może używać identyfikatora reklamowego urządzenia i podobnych danych do wyświetlania i pomiaru reklam, a personalizuje je tylko za zgodą. Zgodę zmienisz w **Ustawienia → Prywatność reklam**. Po zakupie „Usuń reklamy” reklamy znikają, a pakiet AdMob nie jest uruchamiany.
 
-**Podstawy prawne.** Wykonanie usługi (działanie gry), prawnie uzasadniony interes (anonimowe zgłoszenia słów, które możesz wyłączyć) i zgoda (spersonalizowane reklamy, śledzenie na iOS).
+**Podstawy prawne.** Wykonanie usługi (działanie gry), prawnie uzasadniony interes (anonimowe zgłoszenia słów i statystyki, które możesz wyłączyć) i zgoda (spersonalizowane reklamy, śledzenie na iOS).
 
-**Nie sprzedajemy danych.** Zgłoszenia słów nie trafiają do nikogo poza dostawcami hostingu.
+**Nie sprzedajemy danych.** Zgłoszenia słów i statystyki nie trafiają do nikogo poza dostawcami hostingu.
 
 **Dzieci.** Gra jest przeznaczona dla dorosłych i starszej młodzieży, nie jest kierowana do dzieci poniżej 13 lat.
 
-**Twoje prawa.** W zależności od miejsca zamieszkania możesz mieć prawo dostępu do danych, ich poprawienia, usunięcia i wycofania zgody. Gra nie ma kont, a zgłoszenia są anonimowe, więc większość danych istnieje tylko na Twoim urządzeniu i znika po odinstalowaniu gry. W razie pytań napisz na adres podany wyżej.
+**Twoje prawa.** W zależności od miejsca zamieszkania możesz mieć prawo dostępu do danych, ich poprawienia, usunięcia i wycofania zgody. Gra nie ma kont, a zgłoszenia i statystyki są anonimowe, więc większość danych istnieje tylko na Twoim urządzeniu i znika po odinstalowaniu gry. W razie pytań napisz na adres podany wyżej.
 
 **Zmiany.** Możemy zaktualizować tę politykę; data u góry wskazuje najnowszą wersję.

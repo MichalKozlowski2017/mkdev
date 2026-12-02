@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAppBySlug, getContentSource, listApps } from "@/lib/content";
 import { BystrzakowoStats, type KidsSummary } from "./bystrzakowo-view";
+import { LettersStats, type LettersSummary } from "./letters-view";
 import { Bar, card, fmt, humanize, minutes, num, pct, Section, Table, Tile, type Num } from "./stats-ui";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -53,11 +54,11 @@ interface Summary {
 }
 
 /** Each app's statistics service has its own format; `kind` tells them apart (Glut's has none). */
-async function load(url: string): Promise<Summary | KidsSummary | null> {
+async function load(url: string): Promise<Summary | KidsSummary | LettersSummary | null> {
   try {
     const res = await fetch(url, { next: { revalidate: 900 } });
     if (!res.ok) return null;
-    return (await res.json()) as Summary | KidsSummary;
+    return (await res.json()) as Summary | KidsSummary | LettersSummary;
   } catch {
     return null;
   }
@@ -107,8 +108,11 @@ export default async function AppStatsPage({ params }: Props) {
   const app = await getAppBySlug(slug);
   if (!app?.statsUrl) notFound();
   const loaded = await load(app.statsUrl);
-  if (app.slug === "bystrzakowo" || (loaded && "kind" in loaded)) {
-    return <BystrzakowoStats app={{ slug: app.slug, title: app.title }} s={loaded && "kind" in loaded ? loaded : null} />;
+  if (app.slug === "letters" || (loaded && "kind" in loaded && loaded.kind === "letters")) {
+    return <LettersStats app={{ slug: app.slug, title: app.title }} s={loaded && "kind" in loaded && loaded.kind === "letters" ? loaded : null} />;
+  }
+  if (app.slug === "bystrzakowo" || (loaded && "kind" in loaded && loaded.kind === "bystrzakowo")) {
+    return <BystrzakowoStats app={{ slug: app.slug, title: app.title }} s={loaded && "kind" in loaded && loaded.kind === "bystrzakowo" ? loaded : null} />;
   }
   const s = loaded as Summary | null;
   const players = num(s?.totals.installs);
