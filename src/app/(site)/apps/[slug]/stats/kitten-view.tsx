@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Bar, card, fmt, humanize, num, pct, Section, Table, Tile, type Num } from "./stats-ui";
 
 /**
- * Statistics page of Kotek (a 3D virtual kitten). The data comes from its own service
+ * Statistics page of Miaumi (the 3D virtual kitten game, "kitten" in the code). The data comes from its own service
  * (kitten-stats.vercel.app/api/summary) without any identifiers: players are counted from a once-a-day mark of each phone.
  * Never the kitten's name or anything else a player typed.
  */
