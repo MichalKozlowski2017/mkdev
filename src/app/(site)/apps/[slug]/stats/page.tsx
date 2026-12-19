@@ -85,16 +85,16 @@ function DailyChart({ days }: { days: Summary["daily"] }) {
       <div className="flex h-40 items-end gap-[3px]">
         {days.map((d) => (
           <div key={d.day} className="group relative flex h-full flex-1 flex-col justify-end" title={`${d.day.slice(0, 10)}: ${d.active} active, ${d.new} new, ${d.runs} runs`}>
-            <div className="rounded-t bg-violet-500/30" style={{ height: `${(100 * (d.active - d.new)) / max}%` }} />
-            <div className="bg-violet-500/90" style={{ height: `${(100 * d.new) / max}%` }} />
+            <div className="rounded-t bg-zinc-300" style={{ height: `${(100 * (d.active - d.new)) / max}%` }} />
+            <div className="bg-zinc-800" style={{ height: `${(100 * d.new) / max}%` }} />
           </div>
         ))}
       </div>
-      <div className="flex justify-between text-xs text-zinc-500 dark:text-zinc-400">
+      <div className="flex justify-between text-xs text-zinc-500">
         <span>{days[0]?.day.slice(0, 10)}</span>
         <span className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-violet-500/90" /> new</span>
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-violet-500/30" /> returning</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-zinc-800" /> new</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-zinc-300" /> returning</span>
         </span>
         <span>{days.at(-1)?.day.slice(0, 10)}</span>
       </div>
@@ -122,27 +122,27 @@ export default async function AppStatsPage({ params }: Props) {
   const players = num(s?.totals.installs);
 
   return (
-    <article className="space-y-8">
+    <article className="space-y-12 pb-20">
       <nav className="flex flex-wrap items-center gap-3 text-sm">
-        <Link href={`/apps/${app.slug}`} className="inline-flex items-center gap-1 font-medium text-zinc-500 transition hover:text-violet-600 dark:text-zinc-400 dark:hover:text-violet-400">
+        <Link href={`/apps/${app.slug}`} className="inline-flex items-center gap-1 font-medium text-zinc-500 transition hover:text-zinc-900">
           <span aria-hidden>←</span> {app.title}
         </Link>
       </nav>
 
       <header className="space-y-3">
-        <h1 className="text-pretty text-4xl font-semibold tracking-tight sm:text-5xl">
-          <span className="bg-gradient-to-r from-zinc-900 to-zinc-600 bg-clip-text text-transparent dark:from-white dark:to-zinc-300">{app.title}: behind the scenes</span>
+        <h1 className="text-pretty text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
+          <span>{app.title}: behind the scenes</span>
         </h1>
-        <p className="max-w-3xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="max-w-3xl text-lg leading-relaxed text-zinc-600">
           Live numbers from players who agreed to anonymous statistics: how far they climb, where runs end, who comes back.
           Last {s?.windowDays ?? 90} days, refreshed every 15 minutes, no personal data.
         </p>
-        {s ? <p className="text-xs text-zinc-500 dark:text-zinc-500">Updated {new Date(s.generatedAt).toUTCString()}</p> : null}
+        {s ? <p className="text-xs text-zinc-500">Updated {new Date(s.generatedAt).toUTCString()}</p> : null}
       </header>
 
       {!s || players === 0 ? (
         <section className={card}>
-          <p className="text-zinc-600 dark:text-zinc-400">No data yet. Statistics will appear here once players start climbing.</p>
+          <p className="text-zinc-600">No data yet. Statistics will appear here once players start climbing.</p>
         </section>
       ) : (
         <>
@@ -193,7 +193,7 @@ export default async function AppStatsPage({ params }: Props) {
             </div>
             {s.tutorial.length > 0 ? (
               <div className="space-y-1.5 pt-2">
-                <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">First steps</p>
+                <p className="text-sm font-medium text-zinc-700">First steps</p>
                 {s.tutorial.map((t) => (
                   <Bar key={t.step} label={humanize(t.step.replace(/^tip_/, ""))} value={t.installs} max={players} text={pct(t.installs, players)} tone="cyan" />
                 ))}
@@ -260,7 +260,7 @@ export default async function AppStatsPage({ params }: Props) {
         </>
       )}
 
-      <p className="text-xs text-zinc-500 dark:text-zinc-500">
+      <p className="text-xs text-zinc-500">
         Collected only from players who agreed in the game. See the{" "}
         <Link href={`/apps/${app.slug}/privacy-policy`} className="underline underline-offset-4">
           privacy policy

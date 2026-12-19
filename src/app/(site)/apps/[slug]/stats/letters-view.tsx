@@ -144,16 +144,16 @@ function DailyChart({ days, players }: { days: LettersSummary["daily"]; players:
       <div className="flex h-40 items-end gap-[3px]">
         {days.map((d) => (
           <div key={d.day} className="flex h-full flex-1 flex-col justify-end" title={`${d.day}: ${players ? `${fmt(d.active)} active players, ` : ""}${fmt(d.launches)} launches, ${fmt(d.new)} new installs, ${fmt(d.rounds)} rounds`}>
-            <div className="rounded-t bg-violet-500/30" style={{ height: `${(100 * (total(d) - num(d.new))) / max}%` }} />
-            <div className="bg-violet-500/90" style={{ height: `${(100 * num(d.new)) / max}%` }} />
+            <div className="rounded-t bg-zinc-300" style={{ height: `${(100 * (total(d) - num(d.new))) / max}%` }} />
+            <div className="bg-zinc-800" style={{ height: `${(100 * num(d.new)) / max}%` }} />
           </div>
         ))}
       </div>
-      <div className="flex justify-between text-xs text-zinc-500 dark:text-zinc-400">
+      <div className="flex justify-between text-xs text-zinc-500">
         <span>{days[0]?.day}</span>
         <span className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-violet-500/90" /> new install</span>
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-violet-500/30" /> returning</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-zinc-800" /> new install</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-zinc-300" /> returning</span>
         </span>
         <span>{days.at(-1)?.day}</span>
       </div>
@@ -208,29 +208,29 @@ export function LettersStats({ app, s }: { app: { slug: string; title: string };
   const cats = (s?.categories ?? []).map((c) => c.cat);
 
   return (
-    <article className="space-y-8">
+    <article className="space-y-12 pb-20">
       <nav className="flex flex-wrap items-center gap-3 text-sm">
-        <Link href={`/apps/${app.slug}`} className="inline-flex items-center gap-1 font-medium text-zinc-500 transition hover:text-violet-600 dark:text-zinc-400 dark:hover:text-violet-400">
+        <Link href={`/apps/${app.slug}`} className="inline-flex items-center gap-1 font-medium text-zinc-500 transition hover:text-zinc-900">
           <span aria-hidden>←</span> {app.title}
         </Link>
       </nav>
 
       <header className="space-y-3">
-        <h1 className="text-pretty text-4xl font-semibold tracking-tight sm:text-5xl">
-          <span className="bg-gradient-to-r from-zinc-900 to-zinc-600 bg-clip-text text-transparent dark:from-white dark:to-zinc-300">{app.title}: behind the scenes</span>
+        <h1 className="text-pretty text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
+          <span>{app.title}: behind the scenes</span>
         </h1>
-        <p className="max-w-3xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="max-w-3xl text-lg leading-relaxed text-zinc-600">
           Live, anonymous numbers: which modes people play, how the letter of the day is graded, how far they get in the School and which words
           they know. No identifiers are collected: each phone reports itself as active once a day, so we can count players without knowing who
           they are. Last {s?.windowDays ?? 90} days, refreshed every
           15 minutes.
         </p>
-        {s ? <p className="text-xs text-zinc-500 dark:text-zinc-500">Updated {new Date(s.generatedAt).toUTCString()}</p> : null}
+        {s ? <p className="text-xs text-zinc-500">Updated {new Date(s.generatedAt).toUTCString()}</p> : null}
       </header>
 
       {!s || num(s.totals.launches) === 0 ? (
         <section className={card}>
-          <p className="text-zinc-600 dark:text-zinc-400">No data yet. Statistics will appear here once people start playing.</p>
+          <p className="text-zinc-600">No data yet. Statistics will appear here once people start playing.</p>
         </section>
       ) : (
         <>
@@ -290,7 +290,7 @@ export function LettersStats({ app, s }: { app: { slug: string; title: string };
                   })}
                 </div>
               ) : (
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">No graded days yet.</p>
+                <p className="text-sm text-zinc-500">No graded days yet.</p>
               )}
             </Section>
             <Section id="tasks" title="Tasks of the day" note="How often each task was met (three a day, the same for everyone).">
@@ -301,7 +301,7 @@ export function LettersStats({ app, s }: { app: { slug: string; title: string };
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">None met yet.</p>
+                <p className="text-sm text-zinc-500">None met yet.</p>
               )}
             </Section>
           </div>
@@ -338,8 +338,8 @@ export function LettersStats({ app, s }: { app: { slug: string; title: string };
             <div className="grid gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-3">
               {cats.map((c) => (
                 <div key={c} className="space-y-1">
-                  <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{CATEGORIES[c] ?? c}</p>
-                  <ol className="space-y-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+                  <p className="text-sm font-medium text-zinc-700">{CATEGORIES[c] ?? c}</p>
+                  <ol className="space-y-0.5 text-sm text-zinc-600">
                     {wordsBy(c).map((w) => (
                       <li key={w.word} className="flex justify-between gap-3">
                         <span className="truncate">{w.word}</span>
@@ -352,8 +352,8 @@ export function LettersStats({ app, s }: { app: { slug: string; title: string };
             </div>
             {s.rareWords.length ? (
               <div className="space-y-1 pt-2">
-                <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">The rarest words (rarity 4–5)</p>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">{s.rareWords.map((w) => w.word).join(", ")}</p>
+                <p className="text-sm font-medium text-zinc-700">The rarest words (rarity 4–5)</p>
+                <p className="text-sm text-zinc-600">{s.rareWords.map((w) => w.word).join(", ")}</p>
               </div>
             ) : null}
           </Section>
@@ -433,7 +433,7 @@ export function LettersStats({ app, s }: { app: { slug: string; title: string };
         </>
       )}
 
-      <p className="text-xs text-zinc-500 dark:text-zinc-500">
+      <p className="text-xs text-zinc-500">
         Anonymous: no device, install or advertising identifiers, and only words the game accepted. Players can switch statistics off in the
         settings. See the{" "}
         <Link href={`/apps/${app.slug}/privacy-policy`} className="underline underline-offset-4">

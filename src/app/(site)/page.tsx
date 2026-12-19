@@ -1,23 +1,21 @@
 import type { Metadata } from "next";
-import { listProjects } from "@/lib/content";
+import { listApps, listProjects } from "@/lib/content";
 import { ProjectsList } from "@/components/projects/projects-list";
-import { SectionHeading } from "@/components/site/section-heading";
 
 export const metadata: Metadata = {
-  title: "mkdev",
-  description: "Selected web, mobile, and desktop projects built by mkdev.",
+  title: { absolute: "mkdev" },
+  description: "Mobile games, apps and websites by mkdev.",
 };
 
 export default async function HomePage() {
-  const projects = await listProjects();
+  const [projects, apps] = await Promise.all([listProjects(), listApps()]);
 
   return (
-    <section className="space-y-8">
-      <SectionHeading
-        title="Projects"
-        description="Selected web, mobile, and desktop work — with store links, live sites and source code."
-      />
-      <ProjectsList projects={projects} />
-    </section>
+    <>
+      <h1 className="text-balance pb-12 pt-6 text-4xl font-medium leading-[1.08] tracking-[-0.03em] sm:pb-16 sm:pt-12 sm:text-[56px]">
+        Games, apps and websites
+      </h1>
+      <ProjectsList projects={projects} apps={apps} />
+    </>
   );
 }
