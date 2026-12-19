@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s · mkdev",
   },
   description:
-    "Mobile app developer for Android and iOS — products on Google Play and App Store, with public user documentation.",
+    "Independent developer of mobile games, apps and websites, with apps on Google Play and the App Store.",
 };
 
 export default function RootLayout({

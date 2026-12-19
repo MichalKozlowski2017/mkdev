@@ -4,7 +4,7 @@ import { listPosts } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Posts sourced from the current CONTENT_SOURCE adapter.",
+  description: "Posts by mkdev.",
 };
 
 export default async function BlogIndexPage() {
