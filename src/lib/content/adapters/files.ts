@@ -312,11 +312,22 @@ async function resolveProjectFilePath(slug: string): Promise<string | null> {
 
 async function collectProjectMedia(slug: string) {
   const dir = path.join(PROJECTS_DIR, slug);
-  const media = { iconSrc: undefined as string | undefined, galleryImages: [] as string[] };
+  const media = {
+    iconSrc: undefined as string | undefined,
+    coverSrc: undefined as string | undefined,
+    galleryImages: [] as string[],
+  };
   try {
     await fs.access(dir);
   } catch {
     return media;
+  }
+
+  try {
+    await fs.access(path.join(dir, "cover/cover.jpg"));
+    media.coverSrc = `/project-assets/${slug}/cover/cover.jpg`;
+  } catch {
+    // no cover
   }
 
   const iconCandidates = ["icon/512.png", "icon.png", "icon/1024.png"];
@@ -357,6 +368,7 @@ export async function getProjectFromFiles(slug: string): Promise<Project | null>
     ...fm.data,
     bodyMdx: content.trim(),
     iconSrc: media.iconSrc,
+    coverSrc: media.coverSrc,
     galleryImages: media.galleryImages,
   });
   return parsed.success ? parsed.data : null;

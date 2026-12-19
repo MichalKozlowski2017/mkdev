@@ -77,6 +77,8 @@ export const mobileAppSchema = mobileAppFrontmatterSchema.extend({
 export type MobileApp = z.infer<typeof mobileAppSchema>;
 
 export const projectPlatformSchema = z.enum(["web", "mobile", "desktop", "tool"]);
+/** Dział na stronie głównej. */
+export const projectCategorySchema = z.enum(["game", "app", "website"]);
 export const projectStatusSchema = z.enum(["live", "in-progress", "archived"]);
 
 export const projectFrontmatterSchema = z.object({
@@ -84,6 +86,7 @@ export const projectFrontmatterSchema = z.object({
   title: z.string(),
   tagline: z.string().optional(),
   platform: projectPlatformSchema,
+  category: projectCategorySchema.optional(),
   status: projectStatusSchema.optional(),
   /** Niższa wartość = wyżej na liście. Bez pola — na końcu alfabetycznie. */
   sortOrder: z.coerce.number().optional(),
@@ -97,10 +100,13 @@ export const projectFrontmatterSchema = z.object({
 
 export const projectSchema = projectFrontmatterSchema.extend({
   bodyMdx: z.string(),
+  /** Miniatura 16:10 na listę (`cover/cover.jpg`). */
+  coverSrc: z.string().optional(),
   iconSrc: z.string().optional(),
   galleryImages: z.array(z.string()).default([]),
 });
 
 export type ProjectPlatform = z.infer<typeof projectPlatformSchema>;
+export type ProjectCategory = z.infer<typeof projectCategorySchema>;
 export type ProjectStatus = z.infer<typeof projectStatusSchema>;
 export type Project = z.infer<typeof projectSchema>;

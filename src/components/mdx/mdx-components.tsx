@@ -6,7 +6,7 @@ export const mdxComponents: MDXComponents = {
   ),
   h2: (props) => (
     <h2
-      className="mt-10 border-l-2 border-violet-500/70 pl-4 text-2xl font-semibold tracking-tight first:mt-8 dark:border-violet-400/60"
+      className="mt-10 text-[22px] font-semibold tracking-tight first:mt-0"
       {...props}
     />
   ),
@@ -16,7 +16,7 @@ export const mdxComponents: MDXComponents = {
   ),
   a: (props) => (
     <a
-      className="font-medium text-violet-700 underline decoration-violet-500/35 underline-offset-4 transition hover:text-violet-900 hover:decoration-violet-600/55 dark:text-violet-400 dark:hover:text-violet-300"
+      className="font-medium text-zinc-900 underline decoration-zinc-400 underline-offset-4 transition-colors hover:decoration-zinc-900"
       {...props}
     />
   ),

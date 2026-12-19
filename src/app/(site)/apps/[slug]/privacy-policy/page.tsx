@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAppBySlug, getContentSource, getPageBySlug, listApps } from "@/lib/content";
+import { backLinkClass } from "@/components/site/styles";
 import { PageBlocks } from "@/components/blocks/page-blocks";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -34,22 +35,10 @@ export default async function AppPrivacyPolicyPage({ params }: Props) {
   if (!policyPage) notFound();
 
   return (
-    <article className="space-y-10">
-      <nav className="flex flex-wrap items-center gap-3 text-sm">
-        <Link
-          href="/apps"
-          className="inline-flex items-center gap-1 font-medium text-zinc-500 transition hover:text-violet-600 dark:text-zinc-400 dark:hover:text-violet-400"
-        >
-          <span aria-hidden>←</span> Apps
-        </Link>
-        <span className="text-zinc-400 dark:text-zinc-600">/</span>
-        <Link
-          href={`/apps/${slug}`}
-          className="font-medium text-zinc-500 transition hover:text-violet-600 dark:text-zinc-400 dark:hover:text-violet-400"
-        >
-          {app.title}
-        </Link>
-      </nav>
+    <article className="space-y-6">
+      <Link href={`/apps/${slug}`} className={backLinkClass}>
+        <span aria-hidden>←</span> {app.title}
+      </Link>
       <PageBlocks blocks={policyPage.blocks} />
     </article>
   );
