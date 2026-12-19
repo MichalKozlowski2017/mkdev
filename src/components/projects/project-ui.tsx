@@ -119,7 +119,7 @@ export function ProjectLinks({
           rel="noopener noreferrer"
           className={`${linkBase} bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-md shadow-violet-600/25 hover:brightness-110 dark:shadow-violet-500/20`}
         >
-          Live demo
+          Visit website
         </a>
       ) : null}
       {repoUrl ? (

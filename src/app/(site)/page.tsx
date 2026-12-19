@@ -15,7 +15,7 @@ export default async function HomePage() {
     <section className="space-y-8">
       <SectionHeading
         title="Projects"
-        description="Selected web, mobile, and desktop work — with live demos and source code."
+        description="Selected web, mobile, and desktop work — with store links, live sites and source code."
       />
       <ProjectsList projects={projects} />
     </section>

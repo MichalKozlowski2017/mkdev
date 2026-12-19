@@ -38,6 +38,9 @@ export function SiteHeader({ source }: SiteHeaderProps) {
           <Link href="/" className={navItemClass}>
             Projects
           </Link>
+          <Link href="/apps" className={navItemClass}>
+            Apps
+          </Link>
           <Link href="/about" className={navItemClass}>
             About
           </Link>
