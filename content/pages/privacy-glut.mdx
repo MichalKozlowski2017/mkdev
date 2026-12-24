@@ -29,7 +29,8 @@ Glut stores the following data only on your device to make the game work:
 - game progress (best height, candies, daily challenge results, achievements, wardrobe items),
 - settings (music, sounds, vibration, language),
 - your choice about anonymous gameplay statistics,
-- an anonymous, randomly generated install identifier (only if gameplay statistics are enabled).
+- on Android only: gameplay statistics waiting to be sent (only if they are enabled). On iOS they are kept only in memory while the game is running,
+- on Android only: an anonymous, randomly generated install identifier (only if gameplay statistics are enabled). The iOS version does not create one.
 
 On Android it can be included in the system backup to your Google account (Android Auto Backup), which Google handles under its own privacy policy and you can turn off in the system settings. Otherwise, this data is removed when you uninstall the game.
 
@@ -39,17 +40,22 @@ If you are signed in to Apple Game Center (iOS) or Google Play Games (Android), 
 
 ### 3.3 Anonymous gameplay statistics (optional)
 
-To balance difficulty and fix problems, Glut can send anonymous gameplay statistics to our own server, only if you allow it. They include:
+To balance difficulty and fix problems, Glut can send anonymous gameplay statistics to our own server. They include:
 
-- game events such as run start and end, height reached, run time, cause of the run ending, world reached, candies collected, achievements unlocked and wardrobe purchases,
-- technical data: app version, platform (iOS / Android), operating system version, device model class, language and frame rate,
+- game events such as the end of a run, height reached, run time, cause of the run ending, world reached, candies collected, achievements unlocked and wardrobe purchases,
+- technical data: app version, platform (iOS / Android), operating system version, language and frame rate,
 - error messages from the game (short technical text describing what went wrong, up to 200 characters each),
-- the anonymous install identifier described above.
+- a random number created each time the game is launched, which groups the events of that single launch. It is not saved on the device and is different at the next launch.
 
-Statistics do not include your name, email, phone number, contacts, location or advertising identifiers. IP addresses are used only to deliver requests and are not stored with the statistics.
+**On iOS** the statistics contain no identifier of the device, the installation or the player, and we do not link different launches of the game to each other. They are on by default and you can switch them off anytime in **Settings → Statistics**.
 
-- Statistics are optional and sent only after you agree.
-- You can change your choice anytime in **Settings**.
+**On Android** the statistics also contain the anonymous install identifier described in section 3.1. They are sent only after you agree, and you can change your choice anytime in **Settings → Statistics**.
+
+On iOS, events that could not be sent before the game was closed are lost and are not sent later.
+
+After you switch statistics off, nothing more is sent and events still waiting on the device are deleted. The game works the same without them.
+
+Statistics do not include your name, email, phone number, contacts, location or advertising identifiers. They are not used for advertising and are not combined with data from other apps or websites. IP addresses are used only to deliver requests and are not stored with the statistics.
 
 ## 4. Advertising
 
@@ -60,12 +66,13 @@ Glut shows no ads and does not use your device's advertising identifier.
 We process data to:
 
 - provide the game and its features (local progress, leaderboards),
-- improve the game (anonymous statistics, where you agreed).
+- improve the game and fix problems (anonymous statistics).
 
 Depending on your jurisdiction, legal bases may include:
 
 - performance of a service (game features),
-- consent (optional statistics).
+- legitimate interest (anonymous statistics on iOS, which you can switch off),
+- consent (statistics on Android).
 
 ## 6. Data Retention
 
@@ -90,10 +97,10 @@ Depending on applicable law, you may have rights to:
 - correct data,
 - delete data,
 - restrict or object to processing,
-- withdraw consent (for statistics),
+- switch statistics off or withdraw consent to them (in the game settings),
 - lodge a complaint with a supervisory authority.
 
-Because statistics are anonymous, we may need the install identifier shown in the game settings to find your data. Contact us at: **[mkdev.appslab@gmail.com](mailto:mkdev.appslab@gmail.com)**.
+On Android we may need the install identifier shown in the game settings to find your statistics. Statistics from iOS contain no identifier, so we cannot find or delete those of a particular device. Contact us at: **[mkdev.appslab@gmail.com](mailto:mkdev.appslab@gmail.com)**.
 
 ## 10. Children's Privacy
 
