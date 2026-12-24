@@ -134,7 +134,7 @@ export default async function AppStatsPage({ params }: Props) {
           <span>{app.title}: behind the scenes</span>
         </h1>
         <p className="max-w-3xl text-lg leading-relaxed text-zinc-600">
-          Live numbers from players who agreed to anonymous statistics: how far they climb, where runs end, who comes back.
+          Live numbers from anonymous gameplay statistics: how far they climb, where runs end, who comes back.
           Last {s?.windowDays ?? 90} days, refreshed every 15 minutes, no personal data.
         </p>
         {s ? <p className="text-xs text-zinc-500">Updated {new Date(s.generatedAt).toUTCString()}</p> : null}
@@ -261,7 +261,7 @@ export default async function AppStatsPage({ params }: Props) {
       )}
 
       <p className="text-xs text-zinc-500">
-        Collected only from players who agreed in the game. See the{" "}
+        On Android, collected only from players who agreed in the game. On iOS, collected without any player or device identifier and can be turned off in Settings. See the{" "}
         <Link href={`/apps/${app.slug}/privacy-policy`} className="underline underline-offset-4">
           privacy policy
         </Link>
