@@ -6,6 +6,7 @@ import { BystrzakowoStats, type KidsSummary } from "./bystrzakowo-view";
 import { KittenStats, type KittenSummary } from "./kitten-view";
 import { LettersStats, type LettersSummary } from "./letters-view";
 import { Bar, card, fmt, humanize, minutes, num, pct, Section, Table, Tile, type Num } from "./stats-ui";
+import { YumopiStats, type YumopiSummary } from "./yumopi-view";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -55,11 +56,11 @@ interface Summary {
 }
 
 /** Each app's statistics service has its own format; `kind` tells them apart (Glut's has none). */
-async function load(url: string): Promise<Summary | KidsSummary | LettersSummary | KittenSummary | null> {
+async function load(url: string): Promise<Summary | KidsSummary | LettersSummary | KittenSummary | YumopiSummary | null> {
   try {
     const res = await fetch(url, { next: { revalidate: 900 } });
     if (!res.ok) return null;
-    return (await res.json()) as Summary | KidsSummary | LettersSummary | KittenSummary;
+    return (await res.json()) as Summary | KidsSummary | LettersSummary | KittenSummary | YumopiSummary;
   } catch {
     return null;
   }
@@ -114,6 +115,9 @@ export default async function AppStatsPage({ params }: Props) {
   }
   if (app.slug === "kitten" || (loaded && "kind" in loaded && loaded.kind === "kitten")) {
     return <KittenStats app={{ slug: app.slug, title: app.title }} s={loaded && "kind" in loaded && loaded.kind === "kitten" ? loaded : null} />;
+  }
+  if (app.slug === "yumopi" || (loaded && "kind" in loaded && loaded.kind === "yumopi")) {
+    return <YumopiStats app={{ slug: app.slug, title: app.title }} s={loaded && "kind" in loaded && loaded.kind === "yumopi" ? loaded : null} />;
   }
   if (app.slug === "bystrzakowo" || (loaded && "kind" in loaded && loaded.kind === "bystrzakowo")) {
     return <BystrzakowoStats app={{ slug: app.slug, title: app.title }} s={loaded && "kind" in loaded && loaded.kind === "bystrzakowo" ? loaded : null} />;

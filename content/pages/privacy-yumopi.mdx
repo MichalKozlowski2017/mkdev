@@ -14,13 +14,35 @@ Controller contact for privacy matters: **[mkdev.appslab@gmail.com](mailto:mkdev
 
 ## In short
 
-We do not collect your data. The game has no accounts, no ads and no analytics, and it does not track players.
+The game has no accounts and no ads, and it does not track players. From version 1.0.0 it sends anonymous statistics about how it is played. They contain no identifier of you, your phone or your copy of the game, and you can switch them off in the game at any time.
 
 ## What the game saves on your phone
 
-The game saves your progress: finished levels and their layout, the squishies you have earned, the state and contents of their rooms, the time of your last visit, and whether the full version is unlocked. It needs this to work and to remember where you left off.
+The game saves your progress: finished levels and their layout, the squishies you have earned, the state and contents of their rooms, the time of your last visit, and whether the full version is unlocked. It needs this to work and to remember where you left off. For the anonymous statistics it also keeps the day of the first launch, the last day the game was active, whether you switched statistics off, and events waiting to be sent.
 
-This information stays on your phone. We do not send it to ourselves and we have no access to it. The game also reads your phone's language to choose the language of its texts, but does not send it anywhere.
+The saved game stays on your phone. We do not send it to ourselves and we have no access to it. Only the anonymous events described below are sent.
+
+## Anonymous statistics
+
+To learn which puzzles are too hard and what to improve, the game sends anonymous events to our server. The statistics are on by default. They cover:
+
+- launches, days when the game was played, returns to the game and the length of a visit,
+- puzzles: which one was started, whether it was finished or left, and how long it took,
+- care for the squishies: stroking, feeding, massage and the superpower,
+- opening the map, a room, the party and the shelf, and getting a new squishy,
+- steps of a purchase: opening the offer, tapping buy or restore, and the result (for example done or cancelled), without the price or any transaction data,
+- switching the statistics back on,
+- the text of an error, if something in the game breaks.
+
+Each event has the time it happened and a random number of that single event, which only prevents counting it twice. The server keeps only the hour of the event, not the exact time, and the day it arrived. With the events the game sends its version, the name and version of the phone's system, the language, and whether the device is a phone or a tablet. The number of days since the first launch is sent as a range, for example 7–13. The exact number is sent only on days 1, 3, 7, 14 and 30, so that we can count how many players return.
+
+**What is not there.** The statistics contain no identifier of the player, the installation, the session or the device, and no advertising identifier. We cannot tell whose events they are or join them into one person's history. We do not use them for ads or for tracking.
+
+**IP address.** We do not save IP addresses in our database. As with any internet connection, our hosting provider technically sees the IP address when the phone connects to the server.
+
+**Where and for how long.** The server runs on Vercel and the database on Neon, in Frankfurt (Germany). We keep the events for up to 24 months. We publish only totals, at [mkdev.com.pl/apps/yumopi/stats](/apps/yumopi/stats).
+
+**How to switch them off.** In the game, open the shelf with your squishies and tap "Anonymous statistics" under the shelves. From then on nothing more is sent, and events still waiting on the phone are deleted. The game works the same without statistics. It also works offline: events then wait on the phone for a connection.
 
 ## Phone backups
 
@@ -28,15 +50,17 @@ If backup is turned on for your phone, for example iCloud or Google backup, the 
 
 ## Purchases
 
-Purchases of the full version are handled by the App Store or Google Play. We do not receive your card number or other payment details. The game asks the store on your phone for the price and whether the full version was bought, so that it can unlock or restore it. The answer stays on your phone. The store may give the publisher order information and aggregated sales statistics. The privacy policies of Apple and Google describe how the stores process data.
+Purchases of the full version are handled by the App Store or Google Play. We do not receive your card number or other payment details. The game asks the store on your phone for the price and whether the full version was bought, so that it can unlock or restore it. The price and transaction data are not sent to us. The anonymous statistics only record the step and its result, for example that a purchase was completed or cancelled. The store may give the publisher order information and aggregated sales statistics. The privacy policies of Apple and Google describe how the stores process data.
 
 ## How to delete your data
 
 Uninstall the game and its saved data is removed from your phone. You can delete a backup in the settings of your phone or of your Apple or Google account.
 
+Statistics that were already sent contain no identifier, so we cannot find, show or delete the events of a particular person or phone. You can stop sending new ones at any time, as described above.
+
 ## Children
 
-The game does not collect personal data from anyone, including children.
+The game is meant for people aged 13 and over. It has no accounts and does not ask anyone, including children, for a name, an email address or other personal details. The anonymous statistics contain no identifiers.
 
 ## Contact and your rights
 
@@ -56,13 +80,35 @@ Kontakt w sprawach prywatności: **[mkdev.appslab@gmail.com](mailto:mkdev.appsla
 
 ## W skrócie
 
-Nie zbieramy Twoich danych. Gra nie ma kont, reklam ani statystyk i nie śledzi graczy.
+Gra nie ma kont ani reklam i nie śledzi graczy. Od wersji 1.0.0 wysyła anonimowe statystyki o tym, jak się w nią gra. Nie ma w nich identyfikatora Twojego, Twojego telefonu ani Twojej kopii gry, a w grze możesz je w każdej chwili wyłączyć.
 
 ## Co gra zapisuje na Twoim telefonie
 
-Gra zapisuje postęp: ukończone poziomy i ich układ, zdobyte squishy, stan i wyposażenie ich pokoi, czas ostatniej wizyty oraz to, czy pełna wersja jest odblokowana. Potrzebuje tego, żeby działać i pamiętać, gdzie skończyłeś lub skończyłaś.
+Gra zapisuje postęp: ukończone poziomy i ich układ, zdobyte squishy, stan i wyposażenie ich pokoi, czas ostatniej wizyty oraz to, czy pełna wersja jest odblokowana. Potrzebuje tego, żeby działać i pamiętać, gdzie skończyłeś lub skończyłaś. Na potrzeby anonimowych statystyk zapisuje też dzień pierwszego uruchomienia, ostatni dzień aktywności, informację o wyłączeniu statystyk oraz zdarzenia czekające na wysłanie.
 
-Te informacje zostają na telefonie. Nie wysyłamy ich do siebie i nie mamy do nich dostępu. Gra odczytuje też język telefonu, żeby wybrać język napisów, ale nigdzie go nie wysyła.
+Zapis gry zostaje na telefonie. Nie wysyłamy go do siebie i nie mamy do niego dostępu. Wysyłane są tylko anonimowe zdarzenia opisane niżej.
+
+## Anonimowe statystyki
+
+Żeby wiedzieć, które zagadki są za trudne i co poprawić, gra wysyła na nasz serwer anonimowe zdarzenia. Statystyki są domyślnie włączone. Obejmują:
+
+- uruchomienia gry, dni, w których ktoś grał, powroty do gry i czas wizyty,
+- zagadki: którą zaczęto, czy została ukończona, czy przerwana, i ile trwała,
+- opiekę nad squishy: głaskanie, karmienie, masaż i supermoc,
+- wejścia na mapę, do pokoju, na przyjęcie i na półkę oraz zdobycie nowego squishy,
+- kroki zakupu: otwarcie oferty, dotknięcie zakupu lub jego przywrócenia oraz wynik (na przykład udany albo anulowany), bez ceny i danych transakcji,
+- ponowne włączenie statystyk,
+- treść błędu, jeśli coś w grze się zepsuje.
+
+Każde zdarzenie ma czas, w którym nastąpiło, i losowy numer tego jednego zdarzenia, który służy tylko temu, żeby nie policzyć go dwa razy. Serwer zachowuje tylko godzinę zdarzenia, bez dokładnego czasu, oraz dzień, w którym dotarło. Razem ze zdarzeniami gra wysyła swoją wersję, nazwę i wersję systemu telefonu, język oraz to, czy urządzenie jest telefonem, czy tabletem. Liczbę dni od pierwszego uruchomienia wysyła jako przedział, na przykład 7–13. Dokładną liczbę wysyła tylko w dniach 1, 3, 7, 14 i 30, żebyśmy mogli policzyć, ilu graczy wraca.
+
+**Czego tam nie ma.** Statystyki nie zawierają identyfikatora gracza, instalacji, sesji ani urządzenia, ani identyfikatora reklamowego. Nie wiemy, czyje są zdarzenia, i nie możemy połączyć ich w historię jednej osoby. Nie używamy ich do reklam ani do śledzenia.
+
+**Adres IP.** Nie zapisujemy adresów IP w naszej bazie. Jak przy każdym połączeniu z internetem, adres IP widzi technicznie dostawca hostingu, gdy telefon łączy się z serwerem.
+
+**Gdzie i jak długo.** Serwer działa w usłudze Vercel, a baza danych w usłudze Neon, we Frankfurcie (Niemcy). Zdarzenia przechowujemy do 24 miesięcy. Publikujemy tylko sumy, na stronie [mkdev.com.pl/apps/yumopi/stats](/apps/yumopi/stats).
+
+**Jak je wyłączyć.** W grze otwórz półkę ze swoimi squishy i dotknij napisu „Anonimowe statystyki” pod półkami. Od tej chwili nic więcej nie jest wysyłane, a zdarzenia czekające na telefonie są kasowane. Bez statystyk gra działa tak samo. Działa też bez internetu: zdarzenia czekają wtedy na telefonie na połączenie.
 
 ## Kopia zapasowa telefonu
 
@@ -70,15 +116,17 @@ Jeśli masz włączoną kopię zapasową telefonu, na przykład iCloud albo kopi
 
 ## Zakupy
 
-Zakup pełnej wersji obsługuje App Store lub Google Play. Nie otrzymujemy numeru karty ani innych danych płatniczych. Gra pyta sklep na Twoim telefonie o cenę i o to, czy pełna wersja została kupiona, żeby ją odblokować lub przywrócić. Odpowiedź zostaje na telefonie. Sklep może udostępniać wydawcy dane o zamówieniach i zbiorcze statystyki sprzedaży. Przetwarzanie danych przez sklepy opisują polityki prywatności Apple i Google.
+Zakup pełnej wersji obsługuje App Store lub Google Play. Nie otrzymujemy numeru karty ani innych danych płatniczych. Gra pyta sklep na Twoim telefonie o cenę i o to, czy pełna wersja została kupiona, żeby ją odblokować lub przywrócić. Cena i dane transakcji nie są do nas wysyłane. Anonimowe statystyki zapisują tylko krok i jego wynik, na przykład to, że zakup się udał albo został anulowany. Sklep może udostępniać wydawcy dane o zamówieniach i zbiorcze statystyki sprzedaży. Przetwarzanie danych przez sklepy opisują polityki prywatności Apple i Google.
 
 ## Jak usunąć dane
 
 Odinstaluj grę, a jej zapis zniknie z telefonu. Kopię zapasową usuniesz w ustawieniach telefonu lub konta Apple albo Google.
 
+Wysłane już statystyki nie mają identyfikatora, więc nie możemy odnaleźć, pokazać ani usunąć zdarzeń konkretnej osoby lub telefonu. Wysyłanie nowych możesz w każdej chwili wyłączyć, jak opisano wyżej.
+
 ## Dzieci
 
-Gra nie zbiera danych osobowych od nikogo, także od dzieci.
+Gra jest przeznaczona dla osób od 13 lat. Nie ma kont i nikogo, także dzieci, nie prosi o imię, adres e-mail ani inne dane osobowe. Anonimowe statystyki nie zawierają identyfikatorów.
 
 ## Kontakt i Twoje prawa
 
